@@ -756,3 +756,106 @@ b .you-tag, .tog b .you-tag { margin: 0 0 0 6px; vertical-align: 2px; }
 .demo-card dt { color: var(--muted); font-size: .9rem; }
 .demo-card dd { font-weight: 500; }
 .demo-note { margin-top: 18px; font-size: .78rem; color: var(--dim); }
+
+/* Sixty / PropTech product toggle (shared by both landing pages) */
+.toggle { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; background: var(--panel); }
+.toggle a { text-decoration: none; font: 500 .8rem var(--f-mono); padding: 6px 12px; border-radius: 999px; color: var(--muted); }
+.toggle a[aria-current="page"] { background: var(--text); color: var(--bg); }
+@media (max-width: 560px) { .nav-right .toggle { display: none; } }
+/* Nav: keep labels on one line so the row stays uniform */
+.nav .links a, .nav-right .toggle a, .nav-right .btn-sm { white-space: nowrap; }
+.nav-right .toggle { flex: none; }
+@media (max-width: 1240px) { .nav .links { display: none; } }
+
+/* PropTech landing (/proptech) */
+.pt-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 40px; }
+  .pt-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .pt-card .num { font: 500 .74rem var(--f-mono); letter-spacing: .12em; color: var(--accent-2); }
+  .pt-card h3 { font-size: 1.25rem; }
+  .pt-card p { color: var(--muted); font-size: .95rem; }
+  .pt-card ul { display: grid; gap: 6px; margin-top: auto; }
+  .pt-card li { font-size: .88rem; color: var(--muted); padding-left: 16px; position: relative; }
+  .pt-card li::before { content: "–"; position: absolute; left: 0; color: var(--accent-2); }
+  .pt-steps { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 36px; }
+  .pt-step { border-top: 1px solid var(--line-2); padding-top: 16px; }
+  .pt-step .dot { font-size: 2rem; color: var(--accent-2); }
+  .pt-plans { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-top: 40px; }
+  .pt-plan { border: 1px solid var(--line-2); border-radius: var(--r); padding: 26px; background: var(--panel); display: flex; flex-direction: column; gap: 12px; }
+  .pt-plan.hot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .pt-plan p { color: var(--muted); font-size: .92rem; }
+  .pt-plan .price { font: 500 .9rem var(--f-mono); color: var(--text); }
+  .pt-note { font-size: .8rem; color: var(--dim); margin-top: 16px; }
+
+/* AI visibility check (PropTech landing), in Sixty's dark style */
+#check { scroll-margin-top: 90px; }
+.vis { max-width: 1040px; margin: 0 auto; }
+.vis-eyebrow { font: 500 .74rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); margin: 0 0 12px; }
+.vis-h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.08; max-width: 24ch; }
+.vis-lead { color: var(--muted); max-width: 64ch; margin-top: 14px; font-size: 1.02rem; }
+.vis-muted { color: var(--muted); }
+.vis-fine { color: var(--dim); font-size: .8rem; margin-top: 12px; }
+.vis-note { color: var(--dim); font-size: .8rem; margin-top: 22px; }
+.vis-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.vis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.vis-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 30px; }
+.vis-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.vis-field span { font: 500 .8rem var(--f-mono); color: var(--muted); }
+.vis-field input { width: 100%; height: 48px; padding: 0 14px; font: 400 .95rem var(--f-body); color: var(--text); background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; outline: none; }
+.vis-field input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.vis-field input[aria-invalid="true"] { border-color: var(--accent); }
+.vis-field em { font-style: normal; font-size: .8rem; color: var(--accent-2); }
+.vis-form__foot { grid-column: 1 / -1; display: flex; justify-content: flex-start; }
+.vis-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; background: var(--accent); color: #fff; border: 0; font: 600 .95rem var(--f-body); text-decoration: none; cursor: pointer; }
+.vis-btn:hover { box-shadow: 0 16px 40px -12px rgba(229, 72, 77, .9); }
+.vis-link { background: none; border: 0; color: var(--muted); font: 500 .9rem var(--f-body); text-decoration: underline; cursor: pointer; padding: 0; }
+
+.vis-progress { margin-top: 30px; padding: 22px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); }
+.vis-progress ol { display: grid; gap: 8px; }
+.vis-progress li { color: var(--dim); font-size: .95rem; }
+.vis-progress li.is-active { color: var(--text); }
+.vis-progress li.is-done { color: var(--live); }
+.vis-notice { margin-top: 18px; color: var(--accent-2); }
+
+.vis-report { margin-top: 36px; display: grid; gap: 18px; }
+.vis-summary { display: flex; gap: 22px; align-items: center; padding: 24px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); }
+.vis-summary h3 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin: 6px 0 8px; }
+.vis-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.vis-stats > div { padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); display: grid; gap: 4px; }
+.vis-stats strong { font: 900 1.9rem var(--f-dot); }
+.vis-stats span { color: var(--muted); font-size: .85rem; }
+.vis-block { padding: 22px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+.vis-block h4 { font-size: 1.1rem; margin-bottom: 14px; }
+.vis-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.vis-table { display: grid; gap: 2px; font-size: .9rem; }
+.vis-row { display: grid; grid-template-columns: 2fr 1.2fr 1.4fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); align-items: start; }
+.vis-row--head { border-top: 0; color: var(--dim); font: 500 .72rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.vis-q { color: var(--text); }
+.vis-pill { display: inline-block; font-style: normal; font-size: .75rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); margin: 0 4px 4px 0; }
+.vis-pill--yes { color: var(--live); border-color: rgba(62, 224, 166, .4); }
+.vis-pill--no { color: var(--accent-2); border-color: rgba(229, 72, 77, .4); }
+.vis-list { display: grid; gap: 8px; counter-reset: rank; }
+.vis-list li { display: flex; justify-content: space-between; gap: 12px; font-size: .92rem; border-top: 1px solid var(--line); padding-top: 8px; }
+.vis-list em { font-style: normal; color: var(--muted); }
+.vis-checks { display: grid; gap: 10px; }
+.vis-checks li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: .92rem; }
+.vis-checks small { display: block; color: var(--dim); font-size: .82rem; }
+.vis-mark { font: 700 .9rem var(--f-mono); }
+.vis-checks .is-pass .vis-mark { color: var(--live); }
+.vis-checks .is-fail .vis-mark { color: var(--accent-2); }
+.vis-checks .is-unknown .vis-mark { color: var(--dim); }
+.vis-fixes { display: grid; gap: 14px; padding-left: 20px; list-style: decimal; }
+.vis-fixes strong { color: var(--text); }
+.vis-fixes p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+.vis-cta { display: flex; justify-content: space-between; gap: 18px; align-items: center; flex-wrap: wrap; padding: 22px; border: 1px solid var(--accent); border-radius: var(--r); background: var(--accent-soft); }
+.vis-cta p { color: var(--muted); font-size: .92rem; }
+.vis-cta__actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.vis-faq { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 18px; }
+.vis-faq summary { cursor: pointer; font-weight: 600; }
+.vis-faq__item { margin-top: 14px; }
+.vis-faq__item p { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .vis-form, .vis-stats, .vis-two { grid-template-columns: 1fr; }
+  .vis-row { grid-template-columns: 1fr; gap: 6px; }
+}

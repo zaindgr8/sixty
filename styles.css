@@ -756,3 +756,13 @@ b .you-tag, .tog b .you-tag { margin: 0 0 0 6px; vertical-align: 2px; }
 .demo-card dt { color: var(--muted); font-size: .9rem; }
 .demo-card dd { font-weight: 500; }
 .demo-note { margin-top: 18px; font-size: .78rem; color: var(--dim); }
+
+/* Sixty / PropTech product toggle (shared by both landing pages) */
+.toggle { display: inline-flex; border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; background: var(--panel); }
+.toggle a { text-decoration: none; font: 500 .8rem var(--f-mono); padding: 6px 12px; border-radius: 999px; color: var(--muted); }
+.toggle a[aria-current="page"] { background: var(--text); color: var(--bg); }
+@media (max-width: 560px) { .nav-right .toggle { display: none; } }
+/* Nav: keep labels on one line so the row stays uniform */
+.nav .links a, .nav-right .toggle a, .nav-right .btn-sm { white-space: nowrap; }
+.nav-right .toggle { flex: none; }
+@media (max-width: 1240px) { .nav .links { display: none; } }
