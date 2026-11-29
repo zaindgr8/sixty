@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Metadata } from 'next';
 import AiVisibilityCheck from './AiVisibilityCheck';
+import LeadForm from './LeadForm';
 
 // PropTech is a separate landing page in the same Next.js project. Its markup lives in /proptech.html.
 export const dynamic = 'force-static';
@@ -33,8 +34,11 @@ function loadPropTech() {
 export default function PropTechPage() {
   const markup = loadPropTech();
   const cut = markup.indexOf('<section id="journey"');
+  const contact = markup.indexOf('<section id="contact"');
+  const end = markup.indexOf('</main>');
   const head = cut > 0 ? markup.slice(0, cut) : markup;
-  const rest = cut > 0 ? markup.slice(cut) : '';
+  const middle = cut > 0 && contact > cut ? markup.slice(cut, contact) : '';
+  const tail = contact > 0 && end > contact ? markup.slice(end) : '';
   return (
     <>
       <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: head }} />
@@ -43,7 +47,16 @@ export default function PropTechPage() {
           <AiVisibilityCheck />
         </div>
       </section>
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: rest }} />
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: middle }} />
+      <section id="contact" className="sec">
+        <div className="sec-in">
+          <p className="eyebrow">Contact</p>
+          <h2>Request a 20-minute demo.</h2>
+          <p className="muted" style={{ marginTop: 14, maxWidth: '60ch' }}>Tell us about your company and where you lose the most deals. Our team will contact you personally.</p>
+          <LeadForm />
+        </div>
+      </section>
+      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: tail }} />
     </>
   );
 }

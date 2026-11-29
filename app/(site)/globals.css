@@ -859,3 +859,29 @@ b .you-tag, .tog b .you-tag { margin: 0 0 0 6px; vertical-align: 2px; }
   .vis-form, .vis-stats, .vis-two { grid-template-columns: 1fr; }
   .vis-row { grid-template-columns: 1fr; gap: 6px; }
 }
+
+/* PropTech demo request form */
+.lead-form { display: grid; gap: 18px; margin-top: 28px; max-width: 880px; }
+.lead-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.lead-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lead-field span, .lead-interests legend { font: 500 .8rem var(--f-mono); color: var(--muted); }
+.lead-field input, .lead-field select, .lead-field textarea { width: 100%; padding: 12px 14px; font: 400 .95rem var(--f-body); color: var(--text); background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; outline: none; }
+.lead-field textarea { resize: vertical; }
+.lead-field input:focus, .lead-field select:focus, .lead-field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.lead-field input[aria-invalid="true"] { border-color: var(--accent); }
+.lead-field em { font-style: normal; font-size: .8rem; color: var(--accent-2); }
+.lead-interests { border: 0; padding: 0; margin: 0; }
+.lead-interests legend { padding: 0; margin-bottom: 10px; }
+.lead-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.lead-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--muted); font: 500 .85rem var(--f-body); cursor: pointer; }
+.lead-chip.is-on { background: var(--text); color: var(--bg); border-color: var(--text); }
+.lead-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.lead-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lead-btn { padding: 14px 24px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 600 .95rem var(--f-body); cursor: pointer; }
+.lead-btn:disabled { opacity: .6; cursor: progress; }
+.lead-fine { color: var(--dim); font-size: .8rem; }
+.lead-notice { color: var(--accent-2); }
+.lead-done { margin-top: 28px; padding: 28px; border: 1px solid var(--live); border-radius: var(--r); background: var(--panel); max-width: 720px; }
+.lead-done h3 { font-size: 1.5rem; margin: 6px 0 10px; }
+.lead-eyebrow { font: 500 .74rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--live); margin: 0; }
+@media (max-width: 640px) { .lead-grid { grid-template-columns: 1fr; } }
