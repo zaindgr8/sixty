@@ -3,4 +3,5 @@
 scripts/
 README.md
 email-previews/
-api/
+# Anchored to root only: a bare api/ would also ignore app/api/ (the Next.js API routes), which made every/api/* route 404.
+/api/
